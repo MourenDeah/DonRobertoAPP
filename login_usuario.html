@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #007213, #000000);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        button {
+            display: block;
+            width: 200px;
+            margin: 10px auto;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+
+        .admin {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+        }
+
+        .admin:hover {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+    <img src="./img/logo.png" alt="Restaurante Don Roberto" width="400" height="200">
+    <p>Ingrese su usuario y contraseña</p>
+
+    <input type="form" id="loginform" placeholder="Usuario" style="display: block; width: 400px; padding: 10px; margin-bottom: 15px; border-radius: 5px; border: none;">
+    <input type="password" id="passwordform" placeholder="Contraseña" style="display: block; width: 400px; padding: 10px; margin-bottom: 20px; border-radius: 5px; border: none;">
+
+    <input type="submit" value="Iniciar Sesión" style="display: block; width: 200px; margin: 0 auto; padding: 12px; border: none; border-radius: 8px; background: linear-gradient(135deg, #27ae60, #2ecc71); color: white; font-size: 16px; cursor: pointer; transition: 0.3s;" onclick="location.href='menu_usuario.html'">
+</div>
+
+<script>
+    document.getElementById('loginform').addEventListener('submit', function(event) {
+        event.preventDefault();
+    
+        const username = document.getElementById('loginform').value;
+        const password = document.getElementById('passwordform').value;
+
+        if (username === 'usuario' && password === 'contra') {
+            alert('Inicio de sesión exitoso');
+            location.href = 'menu_usuario.html'; // 
+        } else {
+            alert('Usuario o contraseña incorrectos');
+        }
+    });
+    
+</script>
+</body>
